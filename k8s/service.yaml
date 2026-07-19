@@ -1,0 +1,13 @@
+apiVersion: v1
+kind: Service
+metadata:
+  name: os-service
+  namespace: sistema-oficina
+  labels:
+    app: os-service
+spec:
+  selector:
+    app: os-service
+  ports:
+    - port: 8080
+      targetPort: 8080

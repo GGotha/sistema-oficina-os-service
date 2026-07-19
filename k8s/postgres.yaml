@@ -1,0 +1,52 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: os-postgres
+  namespace: sistema-oficina
+  labels:
+    app: os-postgres
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: os-postgres
+  template:
+    metadata:
+      labels:
+        app: os-postgres
+    spec:
+      containers:
+        - name: postgres
+          image: postgres:16-alpine
+          ports:
+            - containerPort: 5432
+          env:
+            - name: POSTGRES_DB
+              value: osdb
+            - name: POSTGRES_USER
+              value: postgres
+            - name: POSTGRES_PASSWORD
+              value: postgres
+          readinessProbe:
+            exec:
+              command: ["pg_isready", "-U", "postgres", "-d", "osdb"]
+            initialDelaySeconds: 5
+            periodSeconds: 10
+          volumeMounts:
+            - name: data
+              mountPath: /var/lib/postgresql/data
+      volumes:
+        - name: data
+          emptyDir: {}
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: os-postgres
+  namespace: sistema-oficina
+spec:
+  selector:
+    app: os-postgres
+  ports:
+    - port: 5432
+      targetPort: 5432
