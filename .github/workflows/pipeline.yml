@@ -75,7 +75,7 @@ jobs:
   build-and-deploy:
     needs: code-quality
     runs-on: ubuntu-latest
-    if: github.ref == 'refs/heads/main'
+    if: ${{ github.ref == 'refs/heads/main' && vars.DEPLOY_TO_EKS == 'true' }}
     steps:
       - uses: actions/checkout@v4
       - name: Configure AWS credentials
