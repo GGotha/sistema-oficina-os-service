@@ -36,7 +36,7 @@ abrir OS → gerar orçamento → aprovar → executar → cobrar → pagar → 
 Compensações:
 - Orçamento rejeitado → OS `CANCELADA`.
 - Falha na execução → libera peças + cancela orçamento + OS `CANCELADA`.
-- Pagamento não confirmado → OS permanece `AGUARDANDO_PAGAMENTO` (retry via DLQ).
+- Pagamento recusado → OS permanece `AGUARDANDO_PAGAMENTO`, saga marcada `PAGAMENTO_PENDENTE` (tratado, sem rollback automático).
 
 ## Endpoints principais
 
